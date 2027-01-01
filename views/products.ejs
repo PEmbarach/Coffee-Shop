@@ -1,0 +1,23 @@
+<%- include('partials/header', { title: 'Products' }) %>
+
+<h1>Our products</h1>
+<!-- One card for each product. Markup adapted from the Bootstrap
+     documentation, Card component:
+     https://getbootstrap.com/docs/5.3/components/card/ -->
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  <% for (const product of products) { %>
+    <div class="col">
+      <div class="card h-100">
+        <img src="/images/<%= product.image %>" class="card-img-top product-photo"
+          alt="<%= product.name %>">
+        <div class="card-body">
+          <h2 class="card-title h5"><%= product.name %></h2>
+          <p class="card-text"><%= product.description %></p>
+          <p class="fw-bold">€<%= product.price %></p>
+          <a href="/bake?id=<%= product.id %>" class="btn btn-primary">View product</a>
+        </div>
+      </div>
+    </div>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

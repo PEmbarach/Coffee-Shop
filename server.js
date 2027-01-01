@@ -1,5 +1,6 @@
-// Load the Express package from node_modules.
+// Load the express module and the database connection pool.
 import express from 'express';
+import { getAllProducts } from './products.js';
 
 // Create the application and choose a port.
 const app = express();
@@ -11,9 +12,19 @@ const PORT = 3000;
 // Send any file in the public folder that a browser asks for.
 app.use(express.static('public'));
 
-// Define a route for the root URL that renders the index template.
-app.get('/', (req, res) => {
-    res.render('index');
+// Define the route to retrieve and display all products.
+app.get('/products', (req, res) => {
+  getAllProducts((err, products) => {
+    if (err) {
+      console.error('Error retrieving products from the database:', err);
+      res.status(500).render('error', { 
+        title: 'Database Error',
+        message: 'Error retrieving products from the database.' 
+      });
+      return;
+    }
+    res.render('products', { products });
+  });
 });
 
 // Start the server and listen on the specified port.
